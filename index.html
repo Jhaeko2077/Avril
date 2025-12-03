@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Avril ♡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Mrs+Saint+Delafield&display=swap');
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a574 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .vintage-paper {
+            background: linear-gradient(to bottom, #faf6f0 0%, #f5eee0 100%);
+            box-shadow: 0 8px 32px rgba(101, 67, 33, 0.3);
+            border: 2px solid #d4a574;
+        }
+        
+        .title-font {
+            font-family: 'Mrs Saint Delafield', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(101, 67, 33, 0.4);
+        }
+        
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-in-out, opacity 0.6s ease-in-out;
+            opacity: 0;
+        }
+        
+        .letter-content.open {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        
+        .floating-cat {
+            position: fixed;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(-60px) rotate(-5deg); }
+            75% { transform: translateY(-30px) rotate(3deg); }
+        }
+        
+        .cat1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .cat2 { top: 20%; right: 10%; animation-delay: 2s; }
+        .cat3 { bottom: 15%; left: 15%; animation-delay: 4s; }
+        .cat4 { top: 60%; right: 5%; animation-delay: 1s; }
+        .cat5 { bottom: 30%; right: 20%; animation-delay: 3s; }
+        
+        .ornament {
+            color: #d4a574;
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #c1876b;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: #f5eee0;
+            transform: rotate(15deg);
+        }
+        
+        .wax-seal {
+            width: 50px;
+            height: 50px;
+            background: #8b0000;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .wax-seal::after {
+            content: '♡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #d4a574;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Gatitos flotantes -->
+    <div class="floating-cat cat1">🐱</div>
+    <div class="floating-cat cat2">😺</div>
+    <div class="floating-cat cat3">😸</div>
+    <div class="floating-cat cat4">😻</div>
+    <div class="floating-cat cat5">🐈</div>
+
+    <div class="max-w-6xl w-full">
+        <!-- Título principal -->
+        <div class="vintage-paper rounded-lg p-12 mb-8 text-center relative">
+            <div class="ornament">✦ ✦ ✦</div>
+            <h1 class="title-font text-6xl md:text-8xl text-amber-900 my-6">
+                ¡Avril tu siempre serás la mejor!
+            </h1>
+            <div class="ornament">✦ ✦ ✦</div>
+            <div class="mt-6 flex justify-center gap-4">
+                <div class="wax-seal"></div>
+            </div>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Carta 1 -->
+            <div class="card vintage-paper rounded-lg p-6 relative" onclick="toggleLetter('letter1')">
+                <div class="stamp">📮</div>
+                <h2 class="text-2xl font-semibold text-amber-900 mb-4 text-center">
+                    ¿Cuál fue mi primera impresión de ti?
+                </h2>
+                <div class="text-center mb-4">
+                    <span class="text-4xl">💭</span>
+                </div>
+                <p class="text-amber-800 text-center italic">Click para abrir...</p>
+                
+                <div id="letter1" class="letter-content mt-6 pt-6 border-t-2 border-amber-300">
+                    <p class="text-amber-900 leading-relaxed text-justify">
+                        Desde que te conocí me gustó mucho tu carisma y tu personalidad, algo que destaco es tu iniciativa a hablarme. Si bien es cierto te obligaron (JAJA), fuiste tú la que decidió hacerlo al final. Si te soy sincero al inicio no me caíste nada bien, no lo sé, tenías algo que me decía que no podríamos llevarnos bien. Cuando salimos todo cambió, me di cuenta que también tienes algo de niña, muy escondido en tu interior pero lo tienes y eso me encanta.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Carta 2 -->
+            <div class="card vintage-paper rounded-lg p-6 relative" onclick="toggleLetter('letter2')">
+                <div class="stamp">💌</div>
+                <h2 class="text-2xl font-semibold text-amber-900 mb-4 text-center">
+                    ¿Qué me gusta de ti?
+                </h2>
+                <div class="text-center mb-4">
+                    <span class="text-4xl">✨</span>
+                </div>
+                <p class="text-amber-800 text-center italic">Click para abrir...</p>
+                
+                <div id="letter2" class="letter-content mt-6 pt-6 border-t-2 border-amber-300">
+                    <p class="text-amber-900 leading-relaxed text-justify mb-4">
+                        Me gusta que seas tú y que no te ocultes tal y como eres, dices las cosas sin pensarlo dos veces y eso es tan de aries (JAJA). No te voy a negar que eres a veces muy fría con lo que dices y me haces sentir mal pero creo que ya me acostumbré a tu forma de ser tan froze, pero siento que el hecho de ser tú y tu forma de ser da a entender que eres segura de ti misma.
+                    </p>
+                    <p class="text-amber-900 leading-relaxed text-justify mb-4">
+                        También me gusta mucho que seas una chica trabajadora, y ocupada... siento que lo haces porque lo debes hacer, no porque quieras, pero, el hecho de que lo hagas y lo lleves a cabo demuestra una gran disciplina y responsabilidad de tu parte es algo que admiro mucho. Tienes razón que a veces las redes sociales nos pueden hacer perder mucho tiempo y he visto que eso a veces te puede hacer sentir mal, pero si te soy sincero, todos pasamos por eso y es una lucha constante que tenemos que lidiar, pero mira, tú a pesar de eso estás ocupada la mayor parte del tiempo.
+                    </p>
+                    <p class="text-amber-900 leading-relaxed text-justify">
+                        No tienes inseguridades, o bueno si las tienes, no las he visto tan claramente, no he sentido que te sientas disconforme con tu cuerpo, ni otra cosa por el estilo, eso me gusta mucho, de cierta forma eres segura contigo misma, claro en el hecho de exponer eso se consigue con la práctica. Tu físico es bonito, si bien es cierto no eres 100% mi tipo (Soy sincero :D), sí me pareces atractiva, tienes lo tuyo y la verdad que no tienes nada que envidiarle a nadie, eres la perfecta representación de alguien sexy. Nunca cambies Avril, eres hermosa como eres.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Carta 3 -->
+            <div class="card vintage-paper rounded-lg p-6 relative" onclick="toggleLetter('letter3')">
+                <div class="stamp">💝</div>
+                <h2 class="text-2xl font-semibold text-amber-900 mb-4 text-center">
+                    ¿Qué me gustaría contigo?
+                </h2>
+                <div class="text-center mb-4">
+                    <span class="text-4xl">💫</span>
+                </div>
+                <p class="text-amber-800 text-center italic">Click para abrir...</p>
+                
+                <div id="letter3" class="letter-content mt-6 pt-6 border-t-2 border-amber-300">
+                    <p class="text-amber-900 leading-relaxed text-justify mb-4">
+                        Es raro quizás para ti, pero quiero tener una amistad contigo, no voy a negar que sí me gustaría tener una relación contigo, pero en lo personal no me siento listo, ya que entiendo a la perfección que tú mereces a un chico que te dé mucho más que lo que yo te puedo dar en este momento, y bueno también entiendo que tus ideales son distintos, lo cual me molesta, me entristece y me sorprende a la vez.
+                    </p>
+                    <p class="text-amber-900 leading-relaxed text-justify mb-4">
+                        Nunca antes me habían dicho que no soy su tipo ni mucho menos chotearme como tú lo haces. De cierta forma te digo gracias, me has ayudado a darme cuenta de muchas cosas. No soy el chico que crees que soy, no creas que busco sacar beneficio de ti y cree lo mejor de mí, mi corazón de verdad es tan puro como te lo puedas imaginar, podría bajarte la luna si así lo quisieras.
+                    </p>
+                    <p class="text-amber-900 leading-relaxed text-justify">
+                        Quiero conocerte Avril, quiero saber cómo funciona tu cabecita y tu corazón, quiero saber cuáles son tus metas más profundas, cuáles son tus ideales de verdad, qué buscas en la vida y cuál es tu propósito. No sé qué nos depara para el futuro a nuestra relación personal que tenemos ahorita, pero quiero que sepas que si hay la oportunidad yo no la desperdiciaré, y si no, siempre te llevaré en mi corazón, Avril.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-amber-800 opacity-75">
+            <p class="title-font text-3xl">Con cariño sincero ♡</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleLetter(letterId) {
+            const letter = document.getElementById(letterId);
+            letter.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
